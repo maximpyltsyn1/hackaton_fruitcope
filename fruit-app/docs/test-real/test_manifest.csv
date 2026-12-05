@@ -1,0 +1,34 @@
+image,source,source_id,title_or_original_filepath,author_or_dataset,source_url,license
+test/images/open_images_cf2db30d704d71e4.jpg,open_images,cf2db30d704d71e4,Apples & Oranges - They Don't Compare,TheBusyBrain,https://www.flickr.com/photos/thebusybrain/2492945625,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_c2c19be58ed7280b.jpg,open_images,c2c19be58ed7280b,two-oh-eight/three-sixty-five,Laura Bittner,https://www.flickr.com/photos/wolfsavard/5391427542/,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_62d100326bad961a.jpg,open_images,62d100326bad961a,Apples from Mom,Ed Summers,https://www.flickr.com/photos/inkdroid/12757489475,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_8b072310e73add00.jpg,open_images,8b072310e73add00,DSC_5314,korbé,https://www.flickr.com/photos/30268276@N07/5832725953,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_597f27f1d0bb088a.jpg,open_images,597f27f1d0bb088a,apple / りんご,Kanko*,https://www.flickr.com/photos/kankan/47077804,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_368b586beec4c1a4.jpg,open_images,368b586beec4c1a4,IMG_3753,Carolyn Williams,https://www.flickr.com/photos/carolynwill/1518169073,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_f0f7bbb186ba2c15.jpg,open_images,f0f7bbb186ba2c15,"Whatchoo Lookin' At, Banana?",Kris,https://www.flickr.com/photos/kables/8776207,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_3c9eccf612faecda.jpg,open_images,3c9eccf612faecda,Kale and banana smoothie,Mervi Eskelinen,https://www.flickr.com/photos/tasselflower/9515109835,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_89ed54d428adb296.jpg,open_images,89ed54d428adb296,Lonely banana misses its family.,k.steudel,https://www.flickr.com/photos/snaks/7532313220,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_5674e2873e8da356.jpg,open_images,5674e2873e8da356,Fruit,The Wandering Angel,https://www.flickr.com/photos/wandering_angel/333564713,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_c6148c24a4f1ccb1.jpg,open_images,c6148c24a4f1ccb1,Voće,Ivana Sokolović,https://www.flickr.com/photos/105392694@N02/10292509765,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_95439bcd8a0862f2.jpg,open_images,95439bcd8a0862f2,Lemons / Zitronen,Christian Schnettelker,https://www.flickr.com/photos/manoftaste-de/9119141794,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_f6d34821b46844bd.jpg,open_images,f6d34821b46844bd,P1010123,Happy Come,https://www.flickr.com/photos/dacheket/4410651930,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_2f1c2110df3bfafe.jpg,open_images,2f1c2110df3bfafe,Bartlettpears,Steven Jackson,https://www.flickr.com/photos/jackson3/3860359915,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_cef74fd72d16d204.jpg,open_images,cef74fd72d16d204,A cracking pear,Ben Sutherland,https://flickr.com/60179301@N00/19920034090,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_38fdcca9be378d95.jpg,open_images,38fdcca9be378d95,pear,Kiran Foster,https://www.flickr.com/photos/rueful/5906546599,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_df7e68b25fe60ac2.jpg,open_images,df7e68b25fe60ac2,#15 - La Pera,nmarritz,https://www.flickr.com/photos/nmarritz/4015124823,https://creativecommons.org/licenses/by/2.0/
+test/images/open_images_fc65fa64282ef3b2.jpg,open_images,fc65fa64282ef3b2,Sweet Lime,Nagarjun Kandukuru,https://www.flickr.com/photos/nagarjun/16245747958,https://creativecommons.org/licenses/by/2.0/
+test/images/kaggle_voc_mixed_4.jpg,kaggle_voc,mixed_4,train_zip/train/mixed_4.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_apple_45.jpg,kaggle_voc,apple_45,train_zip/train/apple_45.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_apple_94.jpg,kaggle_voc,apple_94,test_zip/test/apple_94.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_apple_77.jpg,kaggle_voc,apple_77,test_zip/test/apple_77.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_3.jpg,kaggle_voc,banana_3,train_zip/train/banana_3.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_5.jpg,kaggle_voc,banana_5,train_zip/train/banana_5.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_20.jpg,kaggle_voc,banana_20,train_zip/train/banana_20.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_22.jpg,kaggle_voc,banana_22,train_zip/train/banana_22.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_21.jpg,kaggle_voc,banana_21,train_zip/train/banana_21.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_orange_27.jpg,kaggle_voc,orange_27,train_zip/train/orange_27.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_orange_34.jpg,kaggle_voc,orange_34,train_zip/train/orange_34.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_orange_15.jpg,kaggle_voc,orange_15,train_zip/train/orange_15.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_apple_56.jpg,kaggle_voc,apple_56,train_zip/train/apple_56.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_apple_35.jpg,kaggle_voc,apple_35,train_zip/train/apple_35.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0
+test/images/kaggle_voc_banana_59.jpg,kaggle_voc,banana_59,train_zip/train/banana_59.jpg,Muhammed Büyükkinacı,https://www.kaggle.com/datasets/mbkinaci/fruit-images-for-object-detection,CC0

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="landing">
+  <div class="start">
+    <h1>Сколько фруктов <em>на фото?</em></h1>
+    <p class="lead">Загрузите снимок. Фруктоскоп найдёт плоды, посчитает их по видам и отметит возможные повреждения.</p>
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('run_detection') }}" enctype="multipart/form-data" id="upload-form">
+      <label class="drop" id="drop-zone">
+        <span class="upload-mark" aria-hidden="true"><i data-lucide="upload"></i></span>
+        <span><strong id="file-text">Выбрать фото</strong><small>Можно перетащить JPEG или PNG · до 20 МБ</small></span>
+        <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+      </label>
+      <button class="button primary run-button" type="submit">Распознать фрукты <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+      <p class="upload-status" id="upload-status" role="status" hidden></p>
+    </form>
+    {% if demo_available %}
+    <form class="demo-form" method="post" action="{{ url_for('run_detection') }}">
+      <button class="text-button" name="demo" value="1"><i data-lucide="image" aria-hidden="true"></i> Попробовать на примере</button>
+    </form>
+    {% endif %}
+  </div>
+  <figure class="hero-image">
+    <img src="{{ url_for('static', filename='hero-fruit.webp') }}" alt="Яблоко, груша, бананы и апельсин на керамической тарелке">
+  </figure>
+</section>
+<div class="landing-footer">
+  <ul class="supported" aria-label="Что распознаёт Фруктоскоп">
+    {% for fruit in fruits.values() %}<li style="--dot: {{ fruit[2] }}"><i></i>{{ fruit[0] }}</li>{% endfor %}
+  </ul>
+  <p class="local-note"><i data-lucide="shield-check" aria-hidden="true"></i> Фото обрабатываются на этом компьютере</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='upload.js') }}" defer></script>{% endblock %}

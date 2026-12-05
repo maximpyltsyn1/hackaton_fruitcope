@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Результат · Фруктоскоп{% endblock %}
+{% block body %}
+<div class="page-head">
+  <a class="back" href="{{ url_for('history' if scan_id else 'home') }}"><i data-lucide="arrow-left" aria-hidden="true"></i> {{ 'К истории' if scan_id else 'Проверить другое фото' }}</a>
+  <h1>Результат проверки</h1>
+  <p class="result-meta"><i data-lucide="image" aria-hidden="true"></i> {{ result.filename }}{% if scan_id %} · {{ result.date }}{% endif %}{% if result.latency_ms is not none %} · {{ "%.0f"|format(result.latency_ms) }} мс{% endif %}</p>
+  {% if result.notes %}<p class="saved-note">Заметка: {{ result.notes }}</p>{% endif %}
+</div>
+<section class="result-grid">
+  <figure class="preview">
+    <img id="result-preview" src="{{ image_url }}" alt="Фото с рамками обнаруженных фруктов">
+    {% if token and original_size[0] %}
+    <div id="region-stage" class="region-stage" hidden>
+      <img src="{{ url_for('draft_original', token=token) }}" alt="Исходное фото для ручной правки">
+      <div id="region-overlay" class="region-overlay"></div>
+    </div>
+    {% endif %}
+  </figure>
+  <aside class="summary">
+    <div class="total"><span>{{ 'После правки' if corrected else 'Найдено объектов' }}</span><strong>{{ result.total }}</strong></div>
+    <div class="counts">
+      {% for key, fruit in fruits.items() %}
+      <div class="count"><span><i style="--dot: {{ fruit[2] }}"></i>{{ fruit[0] }}</span><strong>{{ result.counts[key] }}</strong></div>
+      {% endfor %}
+    </div>
+    {% if not detections and not corrected %}<p class="notice">Целевые фрукты не найдены.</p>{% endif %}
+    {% if corrected %}<p class="notice">Подсчёт исправлен вручную.</p>{% endif %}
+    {% if token %}
+    <form class="save-form" method="post" action="{{ url_for('save_result', token=token) }}">
+      {% if original_size[0] %}
+      <details id="region-editor"{% if region_error %} open{% endif %}>
+        <summary><i data-lucide="scan-line" aria-hidden="true"></i> Исправить рамки</summary>
+        {% if region_error %}<p class="notice" role="alert">{{ region_error }}</p>{% endif %}
+        <p class="kbzhu-meta">Выберите рамку на фото или нарисуйте новую вокруг пропущенного плода.</p>
+        <div class="region-controls">
+          <label for="region-fruit">Вид фрукта</label>
+          <select class="note-input" id="region-fruit">
+            {% for key, fruit in fruits.items() %}<option value="{{ key }}">{{ fruit[1] }}</option>{% endfor %}
+          </select>
+          <button type="button" class="button secondary" id="region-add"><i data-lucide="plus" aria-hidden="true"></i> Нарисовать рамку</button>
+          <button type="button" class="button secondary" id="region-remove" disabled>Убрать выбранную</button>
+          <button type="button" class="button secondary" id="region-reset">Сбросить правки</button>
+          <p class="kbzhu-meta" role="status" id="region-status"></p>
+        </div>
+        <input type="hidden" name="region_edits" id="region-edits" value="">
+        <script type="application/json" id="region-seed">{{ {'size': original_size, 'detections': detections, 'fruits': fruits, 'appearanceLabels': appearance_labels}|tojson }}</script>
+      </details>
+      {% endif %}
+      <details class="count-edit"{% if corrected or count_error %} open{% endif %}>
+        <summary><i data-lucide="list-checks" aria-hidden="true"></i> Исправить количество</summary>
+        {% if count_error %}<p class="notice" role="alert">{{ count_error }}</p>{% endif %}
+        <div class="count-fields">
+          {% for key, fruit in fruits.items() %}
+          <label>{{ fruit[0] }}
+            <input class="note-input" type="number" inputmode="numeric" name="count_{{ key }}"
+                   min="0" max="{{ max_count }}" step="1" value="{{ result.counts[key] }}" required>
+          </label>
+          {% endfor %}
+        </div>
+        <button class="button secondary" type="submit" name="action" value="preview">Пересчитать КБЖУ</button>
+      </details>
+    {% endif %}
+    {% if detections or (token and original_size[0]) %}
+    <details class="appearance-edit" open{% if not detections %} hidden{% endif %}>
+      <summary><i data-lucide="eye" aria-hidden="true"></i> Внешний вид плодов</summary>
+      <p class="kbzhu-meta" id="appearance-help"{% if not (detections|selectattr('appearance_prediction', 'defined')|list) %} hidden{% endif %}>Автооценка экспериментальная. Проверьте её по фото.</p>
+      {% if appearance_error %}<p class="notice" role="alert">{{ appearance_error }}</p>{% endif %}
+      <ul class="appearance-list">
+        {% for object in detections %}
+        <li>
+          <div class="appearance-heading">
+            <label{% if token %} for="appearance-{{ loop.index }}"{% endif %}><span class="fruit-number" style="--region-color: {{ fruits[object['class']][2] }}">{{ loop.index }}</span> {{ fruits[object['class']][1] }}</label>
+            {% if object.manual %}
+            <strong>Вручную</strong>
+            {% else %}
+            <strong>{{ ("%.1f"|format(object.confidence * 100)).replace(".", ",") }}%</strong>
+            {% endif %}
+          </div>
+          {% if object.appearance_prediction %}
+          <div class="appearance-indicator">
+            <span>Автооценка</span>
+            <strong class="appearance-status {{ object.appearance_prediction }}">{{ 'Возможные признаки порчи' if object.appearance_prediction == 'visible_damage' else appearance_labels[object.appearance_prediction] }}</strong>
+          </div>
+          {% endif %}
+          {% if token %}
+          <select class="note-input" id="appearance-{{ loop.index }}" name="appearance_{{ loop.index }}">
+            <option value="">Без ручной отметки</option>
+            {% for value, label in appearance_labels.items() %}
+            <option value="{{ value }}"{% if object.appearance == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          {% elif object.appearance %}
+          <span class="appearance-value">Ручная отметка · {{ appearance_labels[object.appearance] }}</span>
+          {% elif not object.appearance_prediction %}
+          <span class="appearance-value">Состояние не оценено</span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% if token and original_size[0] %}
+    <template id="appearance-item">
+      <li>
+        <div class="appearance-heading">
+          <button type="button" class="fruit-link" aria-pressed="false"><span class="fruit-number"></span><span class="fruit-name"></span></button>
+          <strong class="fruit-confidence"></strong>
+        </div>
+        <div class="appearance-indicator" hidden>
+          <span>Автооценка</span>
+          <strong class="appearance-status"></strong>
+        </div>
+        <select class="note-input">
+          <option value="">Без ручной отметки</option>
+          {% for value, label in appearance_labels.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </li>
+    </template>
+    {% endif %}
+    {% endif %}
+    {% if token %}
+      <input class="note-input" type="text" name="notes" maxlength="500" placeholder="Заметка (необязательно)" value="{{ notes }}">
+      <button class="button primary" type="submit"><i data-lucide="bookmark" aria-hidden="true"></i> Сохранить в историю</button>
+    </form>
+    {% else %}
+    <div class="action-row">
+      <a class="button primary" href="{{ url_for('csv_file', scan_id=scan_id) }}">CSV <i data-lucide="download" aria-hidden="true"></i></a>
+      <a class="button secondary" href="{{ url_for('json_file', scan_id=scan_id) }}">JSON <i data-lucide="download" aria-hidden="true"></i></a>
+    </div>
+    {% endif %}
+    {% if kbzhu.rows %}
+    <details id="kbzhu-panel">
+      <summary><i data-lucide="salad" aria-hidden="true"></i> КБЖУ · ~<span id="kbzhu-summary-kcal">{{ "%.0f"|format(kbzhu.total.kcal) }}</span> ккал</summary>
+      <p class="kbzhu-meta">База расчёта: на 100 г съедобной части (<a href="{{ kbzhu.source.url }}" target="_blank" rel="noopener">{{ kbzhu.source.name }}</a>). Массу порции можно скорректировать вручную.</p>
+      <ul class="kbzhu-list">
+        {% for item in kbzhu.rows %}
+        <li data-kbzhu-row data-kcal="{{ item.per_100g.kcal }}" data-protein="{{ item.per_100g.protein_g }}" data-fat="{{ item.per_100g.fat_g }}" data-carbs="{{ item.per_100g.carbs_g }}">
+          <span>{{ fruits[item['class']][0] }} × {{ item.count }}</span>
+          <label class="kbzhu-mass"><input class="note-input" type="number" min="0" max="50000" step="10" value="{{ "%.0f"|format(item.portion_g) }}" aria-label="Масса порции ({{ fruits[item['class']][0] }}), г"> г</label>
+          <strong data-row-kcal>{{ "%.0f"|format(item.kcal) }} ккал</strong>
+        </li>
+        {% endfor %}
+        <li class="kbzhu-total">
+          <span id="kbzhu-macros">Б {{ "%.1f"|format(kbzhu.total.protein_g) }} · Ж {{ "%.1f"|format(kbzhu.total.fat_g) }} · У {{ "%.1f"|format(kbzhu.total.carbs_g) }} г</span>
+          <strong id="kbzhu-total-kcal">{{ "%.0f"|format(kbzhu.total.kcal) }} ккал</strong>
+        </li>
+      </ul>
+    </details>
+    {% endif %}
+    {% if scan_id %}
+    <form class="delete-form" method="post" action="{{ url_for('remove_scan', scan_id=scan_id) }}" onsubmit="return confirm('Удалить эту запись из истории?');">
+      <button class="button danger-link" type="submit">Удалить запись</button>
+    </form>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if token and original_size[0] %}<script src="{{ url_for('static', filename='region-editor.js') }}" defer></script>{% endif %}
+{% if kbzhu.rows %}<script src="{{ url_for('static', filename='kbzhu.js') }}" defer></script>{% endif %}
+{% endblock %}

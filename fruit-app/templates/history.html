@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}История · Фруктоскоп{% endblock %}
+{% block body %}
+{% set bag_slots = [
+  (70, 56, -4),
+  (51, 58, 9),
+  (89, 58, -10),
+  (60, 44, 6),
+  (81, 44, -8),
+  (44, 47, -14),
+  (96, 47, 13),
+  (70, 34, 3)
+] %}
+<div class="page-head history-head">
+  <h1>История проверок</h1>
+  {% if records %}
+  <div class="history-actions">
+    <a class="button primary" href="{{ url_for('csv_file') }}"><i data-lucide="download" aria-hidden="true"></i> CSV</a>
+    <a class="button secondary" href="{{ url_for('json_file') }}"><i data-lucide="download" aria-hidden="true"></i> JSON</a>
+  </div>
+  {% endif %}
+</div>
+
+{% if records %}
+<section class="history-overview" aria-label="Статистика проверок">
+  <div class="history-stats">
+    <div><span>Сохранено проверок</span><strong>{{ records|length }}</strong></div>
+    {% for bag in fruit_bags %}
+    <div><span><i class="fruit-dot" style="--dot: {{ bag.color }}"></i>{{ bag.plural }}</span><strong>{{ bag.count }}</strong></div>
+    {% endfor %}
+  </div>
+  <section class="history-chart" aria-labelledby="history-chart-title">
+    <div class="chart-heading">
+      <h2 id="history-chart-title">Фрукты по проверкам</h2>
+      <span>Последние {{ [records|length, 12]|min }}</span>
+    </div>
+    <div class="chart-canvas"><canvas id="scan-chart" role="img" aria-label="Количество фруктов по видам за последние проверки"></canvas></div>
+    <script type="application/json" id="chart-records">{{ records[:12]|reverse|list|tojson }}</script>
+    <script type="application/json" id="chart-fruits">{{ fruits|tojson }}</script>
+  </section>
+</section>
+{% endif %}
+<details class="collection">
+  <summary>Коллекция фруктов</summary>
+<section class="fruit-bags" aria-label="Мешки с фруктами в базе данных">
+  {% for bag in fruit_bags %}
+  <article class="fruit-bag{% if bag.count == 0 %} is-empty{% endif %}" style="--dot: {{ bag.color }}">
+    <div class="bag-art" aria-hidden="true">
+      <svg viewBox="0 0 140 132" width="140" height="132" role="presentation">
+        <path d="M48 56 C48 28, 92 28, 92 56" fill="none" stroke="#9e7f58" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="24,58 116,58 112,118 28,118" fill="#b4946c"/>
+        {% for idx in range(bag.visual - 1, -1, -1) %}
+          {% set sx, sy, rot = bag_slots[idx] %}
+          <g transform="translate({{ sx }}, {{ sy }}) rotate({{ rot }})">
+            {% if bag.key == 'apple' %}
+              <path d="M0 -9 C6 -11, 13 -6, 12 3 C11 10, 5 13, 0 11 C-5 13, -11 10, -12 3 C-13 -6, -6 -11, 0 -9 Z" fill="#e65c4f" stroke="#9e2f26" stroke-width="1.2"/>
+              <ellipse cx="-4" cy="-2" rx="2.5" ry="4" fill="#f7968d" opacity=".6"/>
+              <path d="M0 -9 C1 -13, 3 -15, 4 -15" fill="none" stroke="#6b4423" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2 -12 C6 -15, 10 -13, 9 -9 C6 -8, 3 -9, 2 -12 Z" fill="#4f9449"/>
+            {% elif bag.key == 'banana' %}
+              <path d="M-12 6 C-4 13, 9 9, 13 -5 C14 -8, 12 -11, 10 -10 C7 -2, -1 3, -10 2 C-13 2, -14 4, -12 6 Z" fill="#f4ca44" stroke="#a6811d" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M-9 4 C-2 7, 6 4, 10 -4" fill="none" stroke="#fce58b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="11.5" cy="-9.5" r="1.4" fill="#6b4e16"/>
+            {% elif bag.key == 'orange' %}
+              <circle cx="0" cy="1" r="11.5" fill="#f59630" stroke="#b35f12" stroke-width="1.2"/>
+              <circle cx="-4" cy="-3" r="3" fill="#ffc478" opacity=".6"/>
+              <circle cx="4" cy="4" r="1" fill="#c96e18" opacity=".6"/>
+              <circle cx="1" cy="7" r="1" fill="#c96e18" opacity=".6"/>
+              <path d="M0 -10 C4 -14, 9 -13, 8 -9 C5 -8, 2 -8, 0 -10 Z" fill="#4f9449"/>
+            {% elif bag.key == 'pear' %}
+              <path d="M0 -12 C4 -12, 6 -7, 7 -3 C10 1, 11 8, 6 12 C2 14, -2 14, -6 12 C-11 8, -10 1, -7 -3 C-6 -7, -4 -12, 0 -12 Z" fill="#a2cf57" stroke="#5b7d26" stroke-width="1.2"/>
+              <ellipse cx="-3" cy="3" rx="2.3" ry="4.2" fill="#d3eb9d" opacity=".65"/>
+              <path d="M0 -12 C0 -15, 2 -16, 3 -16" fill="none" stroke="#6b4423" stroke-width="1.8" stroke-linecap="round"/>
+            {% endif %}
+          </g>
+        {% endfor %}
+        <path d="M22 61 L118 61 L112 120 Q111 124 107 124 L33 124 Q29 124 28 120 Z" fill="#d8bc94" stroke="#ab8b62" stroke-width="1.5"/>
+        <path d="M20 57 L120 57 L118 66 L22 66 Z" fill="#e5cda9" stroke="#ab8b62" stroke-width="1.3" stroke-linejoin="round"/>
+        <line x1="35" y1="67" x2="38" y2="122" stroke="#c7a97f" stroke-width="1.2"/>
+        <line x1="105" y1="67" x2="102" y2="122" stroke="#c7a97f" stroke-width="1.2"/>
+        <rect x="49" y="83" width="42" height="22" rx="6" fill="#fffdf8" opacity=".9" stroke="#c7a97f" stroke-width="1"/>
+        <text x="70" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1d3124">{{ bag.count }}</text>
+      </svg>
+    </div>
+    <div class="bag-meta">
+      <span class="bag-title"><i style="--dot: {{ bag.color }}"></i>{{ bag.plural }}</span>
+      <small>{% if bag.count == 0 %}Пусто{% elif bag.next_goal %}След. уровень: {{ bag.next_goal }}{% else %}Полный мешок{% endif %}</small>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+</details>
+{% if records %}
+<h2 class="history-list-title">Сохранённые фото</h2>
+<div class="history-list">
+  {% for record in records %}
+  <a class="history-item" href="{{ url_for('saved_result', scan_id=record.id) }}">
+    <img src="{{ url_for('saved_image', scan_id=record.id) }}" loading="lazy" alt="">
+    <span class="record-name">
+      <strong>{{ record.filename }}</strong>
+      <small>{{ record.date }}{% if record.notes %} · {{ record.notes }}{% endif %}</small>
+    </span>
+    <span class="record-count">Фруктов <strong>{{ record.total }}</strong></span>
+    <span class="record-arrow" aria-hidden="true"><i data-lucide="chevron-right"></i></span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<section class="empty"><h2>Пока нет сохранённых проверок</h2><p>Загрузите фото и сохраните первый результат.</p><a class="button primary" href="{{ url_for('home') }}">Проверить фото</a></section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}{% if records %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}" defer></script>
+<script src="{{ url_for('static', filename='history-chart.js') }}" defer></script>
+{% endif %}{% endblock %}

@@ -1,0 +1,805 @@
+{
+  "ultralytics": "8.4.227",
+  "confidence": 0.25,
+  "matching_iou": 0.5,
+  "weights_sha256": {
+    "fruit_state_roboflow.pt": "0c98a9945f53096e1c736ec4f9701bb92f8efd3443d833c47cca69951d1830f9",
+    "best (1).pt": "79f3e824b6c2be3e0dc5ce94ac29ea0140100c81568f5ba5f8807410a870555a"
+  },
+  "web_nms": {
+    "current": 0.5,
+    "partner": 0.5
+  },
+  "differences_web_vs_direct": [
+    {
+      "model": "current",
+      "image": "kaggle_voc_banana_21.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.4261,
+          "box": [
+            309.4,
+            6.8,
+            646.8,
+            397.8
+          ],
+          "appearance_prediction": "no_visible_defects"
+        },
+        {
+          "class": "banana",
+          "confidence": 0.4177,
+          "box": [
+            101.9,
+            18.3,
+            520.1,
+            254.4
+          ],
+          "appearance_prediction": "no_visible_defects"
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            309.3659973144531,
+            6.753021240234375,
+            646.8483276367188,
+            397.75531005859375
+          ],
+          "confidence": 0.4260697066783905
+        },
+        {
+          "class": "banana",
+          "box": [
+            101.91927337646484,
+            18.312664031982422,
+            520.142822265625,
+            254.41204833984375
+          ],
+          "confidence": 0.417668879032135
+        },
+        {
+          "class": "banana",
+          "box": [
+            130.59042358398438,
+            12.161384582519531,
+            648.7650146484375,
+            401.60089111328125
+          ],
+          "confidence": 0.2753613591194153
+        },
+        {
+          "class": "banana",
+          "box": [
+            130.6584930419922,
+            24.932373046875,
+            552.5618896484375,
+            323.3390197753906
+          ],
+          "confidence": 0.25586381554603577
+        }
+      ]
+    },
+    {
+      "model": "current",
+      "image": "kaggle_voc_banana_3.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.4939,
+          "box": [
+            61.5,
+            95.3,
+            600.9,
+            405.2
+          ],
+          "appearance_prediction": "no_visible_defects"
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            61.50518798828125,
+            95.26457214355469,
+            600.9131469726562,
+            405.2355041503906
+          ],
+          "confidence": 0.49385353922843933
+        },
+        {
+          "class": "banana",
+          "box": [
+            57.714080810546875,
+            91.69172668457031,
+            583.1920776367188,
+            300.5446472167969
+          ],
+          "confidence": 0.3929094672203064
+        }
+      ]
+    },
+    {
+      "model": "current",
+      "image": "open_images_3c9eccf612faecda.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.8902,
+          "box": [
+            269.4,
+            0.3,
+            720.0,
+            528.5
+          ],
+          "appearance_prediction": "no_visible_defects"
+        },
+        {
+          "class": "banana",
+          "confidence": 0.6108,
+          "box": [
+            0.0,
+            1.6,
+            620.2,
+            540.0
+          ],
+          "appearance_prediction": "no_visible_defects"
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            269.4212951660156,
+            0.3389625549316406,
+            720.0,
+            528.5045166015625
+          ],
+          "confidence": 0.8901728391647339
+        },
+        {
+          "class": "banana",
+          "box": [
+            0.0,
+            2.8706932067871094,
+            669.0900268554688,
+            540.0
+          ],
+          "confidence": 0.6500728726387024
+        }
+      ]
+    },
+    {
+      "model": "current",
+      "image": "open_images_95439bcd8a0862f2.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "orange",
+          "confidence": 0.7654,
+          "box": [
+            273.5,
+            68.4,
+            719.1,
+            538.3
+          ],
+          "appearance_prediction": "no_visible_defects"
+        },
+        {
+          "class": "orange",
+          "confidence": 0.7316,
+          "box": [
+            0.9,
+            7.7,
+            327.5,
+            423.2
+          ],
+          "appearance_prediction": "no_visible_defects"
+        }
+      ],
+      "direct": [
+        {
+          "class": "orange",
+          "box": [
+            273.46356201171875,
+            68.39861297607422,
+            719.0852661132812,
+            538.2968139648438
+          ],
+          "confidence": 0.7654376029968262
+        },
+        {
+          "class": "orange",
+          "box": [
+            0.918731689453125,
+            7.675220489501953,
+            327.45245361328125,
+            423.1817321777344
+          ],
+          "confidence": 0.7316219806671143
+        },
+        {
+          "class": "orange",
+          "box": [
+            0.0,
+            0.0,
+            718.2714233398438,
+            540.0
+          ],
+          "confidence": 0.36075401306152344
+        }
+      ]
+    },
+    {
+      "model": "partner",
+      "image": "kaggle_voc_banana_21.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.4821,
+          "box": [
+            285.7,
+            0.0,
+            647.1,
+            398.2
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.278,
+          "box": [
+            102.1,
+            6.3,
+            554.7,
+            344.8
+          ]
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            285.717529296875,
+            0.0,
+            647.07275390625,
+            398.2470397949219
+          ],
+          "confidence": 0.48213788866996765
+        },
+        {
+          "class": "banana",
+          "box": [
+            104.1808090209961,
+            0.0,
+            617.5570068359375,
+            376.49713134765625
+          ],
+          "confidence": 0.3164888918399811
+        }
+      ]
+    },
+    {
+      "model": "partner",
+      "image": "kaggle_voc_banana_3.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.5095,
+          "box": [
+            72.3,
+            99.9,
+            545.0,
+            395.1
+          ]
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            72.30613708496094,
+            99.85498046875,
+            544.97900390625,
+            395.12200927734375
+          ],
+          "confidence": 0.5095261931419373
+        },
+        {
+          "class": "banana",
+          "box": [
+            105.98773193359375,
+            95.73502349853516,
+            580.67236328125,
+            298.057373046875
+          ],
+          "confidence": 0.2682109773159027
+        }
+      ]
+    },
+    {
+      "model": "partner",
+      "image": "kaggle_voc_banana_5.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.5267,
+          "box": [
+            15.0,
+            88.9,
+            366.0,
+            355.1
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.4779,
+          "box": [
+            147.3,
+            369.8,
+            419.8,
+            573.6
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.467,
+          "box": [
+            138.5,
+            176.4,
+            462.6,
+            579.1
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.3596,
+          "box": [
+            20.4,
+            225.0,
+            379.1,
+            481.3
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.3208,
+          "box": [
+            126.3,
+            355.7,
+            340.6,
+            481.6
+          ]
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            14.991629600524902,
+            88.93281555175781,
+            366.0022888183594,
+            355.1230773925781
+          ],
+          "confidence": 0.5266624093055725
+        },
+        {
+          "class": "banana",
+          "box": [
+            147.27676391601562,
+            369.8078308105469,
+            419.8393859863281,
+            573.5615234375
+          ],
+          "confidence": 0.47789251804351807
+        },
+        {
+          "class": "banana",
+          "box": [
+            138.5370330810547,
+            176.36221313476562,
+            462.638671875,
+            579.144287109375
+          ],
+          "confidence": 0.4670169949531555
+        },
+        {
+          "class": "banana",
+          "box": [
+            147.54974365234375,
+            283.5032043457031,
+            451.2981262207031,
+            574.8322143554688
+          ],
+          "confidence": 0.42779669165611267
+        },
+        {
+          "class": "banana",
+          "box": [
+            20.38832664489746,
+            224.96621704101562,
+            379.1051940917969,
+            481.2729797363281
+          ],
+          "confidence": 0.3596355617046356
+        },
+        {
+          "class": "banana",
+          "box": [
+            126.29083251953125,
+            355.728271484375,
+            340.5699768066406,
+            481.622802734375
+          ],
+          "confidence": 0.3208337724208832
+        },
+        {
+          "class": "banana",
+          "box": [
+            37.05255126953125,
+            158.01463317871094,
+            396.47509765625,
+            470.31988525390625
+          ],
+          "confidence": 0.2829960584640503
+        }
+      ]
+    },
+    {
+      "model": "partner",
+      "image": "kaggle_voc_mixed_4.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.4666,
+          "box": [
+            17.4,
+            244.4,
+            524.5,
+            570.5
+          ]
+        },
+        {
+          "class": "orange",
+          "confidence": 0.3008,
+          "box": [
+            256.9,
+            128.3,
+            406.2,
+            277.8
+          ]
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            17.403289794921875,
+            244.42543029785156,
+            524.53515625,
+            570.4629516601562
+          ],
+          "confidence": 0.46657177805900574
+        },
+        {
+          "class": "orange",
+          "box": [
+            256.9098815917969,
+            128.3281707763672,
+            406.23016357421875,
+            277.7593688964844
+          ],
+          "confidence": 0.300809770822525
+        },
+        {
+          "class": "banana",
+          "box": [
+            19.868221282958984,
+            112.06221008300781,
+            525.6220703125,
+            578.1526489257812
+          ],
+          "confidence": 0.2993781566619873
+        }
+      ]
+    },
+    {
+      "model": "partner",
+      "image": "open_images_3c9eccf612faecda.jpg",
+      "method": "direct_nms_070",
+      "web": [
+        {
+          "class": "banana",
+          "confidence": 0.6269,
+          "box": [
+            11.4,
+            12.6,
+            612.5,
+            539.9
+          ]
+        },
+        {
+          "class": "banana",
+          "confidence": 0.6053,
+          "box": [
+            256.5,
+            0.0,
+            720.0,
+            535.5
+          ]
+        }
+      ],
+      "direct": [
+        {
+          "class": "banana",
+          "box": [
+            11.423721313476562,
+            12.62164306640625,
+            612.5193481445312,
+            539.9493408203125
+          ],
+          "confidence": 0.6269435882568359
+        },
+        {
+          "class": "banana",
+          "box": [
+            236.98855590820312,
+            0.0,
+            719.25732421875,
+            531.47998046875
+          ],
+          "confidence": 0.6080691814422607
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "model": "current",
+      "imgsz": 640,
+      "method": "web",
+      "photos": 33,
+      "exact": 12,
+      "absolute_error": 40,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 29,
+          "matched": 23
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 13,
+          "matched": 12
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 20,
+          "matched": 14
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 8,
+          "matched": 5
+        }
+      }
+    },
+    {
+      "model": "current",
+      "imgsz": 640,
+      "method": "direct_nms_070",
+      "photos": 33,
+      "exact": 14,
+      "absolute_error": 38,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 29,
+          "matched": 23
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 16,
+          "matched": 14
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 21,
+          "matched": 14
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 8,
+          "matched": 5
+        }
+      }
+    },
+    {
+      "model": "current",
+      "imgsz": 640,
+      "method": "direct_nms_050",
+      "photos": 33,
+      "exact": 12,
+      "absolute_error": 40,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 29,
+          "matched": 23
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 13,
+          "matched": 12
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 20,
+          "matched": 14
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 8,
+          "matched": 5
+        }
+      }
+    },
+    {
+      "model": "partner",
+      "imgsz": 640,
+      "method": "web",
+      "photos": 33,
+      "exact": 10,
+      "absolute_error": 43,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 26,
+          "matched": 22
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 21,
+          "matched": 16
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 27,
+          "matched": 16
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 3,
+          "matched": 3
+        }
+      }
+    },
+    {
+      "model": "partner",
+      "imgsz": 640,
+      "method": "direct_nms_070",
+      "photos": 33,
+      "exact": 11,
+      "absolute_error": 45,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 26,
+          "matched": 22
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 25,
+          "matched": 18
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 27,
+          "matched": 16
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 3,
+          "matched": 3
+        }
+      }
+    },
+    {
+      "model": "partner",
+      "imgsz": 640,
+      "method": "direct_nms_050",
+      "photos": 33,
+      "exact": 10,
+      "absolute_error": 43,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 26,
+          "matched": 22
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 21,
+          "matched": 16
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 27,
+          "matched": 16
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 3,
+          "matched": 3
+        }
+      }
+    },
+    {
+      "model": "partner",
+      "imgsz": 480,
+      "method": "web",
+      "photos": 33,
+      "exact": 13,
+      "absolute_error": 49,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 29,
+          "matched": 23
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 15,
+          "matched": 12
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 31,
+          "matched": 16
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 4,
+          "matched": 4
+        }
+      }
+    },
+    {
+      "model": "partner",
+      "imgsz": 320,
+      "method": "web",
+      "photos": 33,
+      "exact": 12,
+      "absolute_error": 47,
+      "by_fruit": {
+        "apple": {
+          "true": 28,
+          "predicted": 30,
+          "matched": 23
+        },
+        "banana": {
+          "true": 24,
+          "predicted": 19,
+          "matched": 15
+        },
+        "orange": {
+          "true": 25,
+          "predicted": 32,
+          "matched": 18
+        },
+        "pear": {
+          "true": 11,
+          "predicted": 4,
+          "matched": 4
+        }
+      }
+    }
+  ]
+}

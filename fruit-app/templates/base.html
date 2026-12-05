@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c15">
+  <title>{% block title %}Фруктоскоп{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='web.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner shell">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="scan-line"></i></span>
+        Фруктоскоп
+      </a>
+      <nav aria-label="Разделы">
+        <a href="{{ url_for('home') }}" {% if page == 'scan' %}aria-current="page"{% endif %}><i data-lucide="scan-line" aria-hidden="true"></i> Проверка фото</a>
+        <a href="{{ url_for('history') }}" {% if page == 'history' %}aria-current="page"{% endif %}><i data-lucide="history" aria-hidden="true"></i> История</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">{% block body %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='site.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

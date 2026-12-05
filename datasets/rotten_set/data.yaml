@@ -1,0 +1,13 @@
+path: .
+train: train/images
+val: valid/images
+test: test/images
+names:
+  0: apple_normal
+  1: apple_damaged
+  2: banana_normal
+  3: banana_damaged
+  4: orange_normal
+  5: orange_damaged
+  6: pear_normal
+  7: pear_damaged

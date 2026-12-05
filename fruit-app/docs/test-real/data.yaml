@@ -1,0 +1,10 @@
+test: test/images
+names:
+- apple_normal
+- apple_damaged
+- banana_normal
+- banana_damaged
+- orange_normal
+- orange_damaged
+- pear_normal
+- pear_damaged

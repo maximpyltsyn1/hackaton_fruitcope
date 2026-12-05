@@ -1,0 +1,80 @@
+{
+  "weights": "best.pt",
+  "dataset": "data.yaml",
+  "split": "test",
+  "num_images": 294,
+  "num_negative_images": 79,
+  "settings": {
+    "imgsz": 640,
+    "conf": 0.25,
+    "iou": 0.5
+  },
+  "hardware": {
+    "device": "cuda:0",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "latency_ms": {
+    "mean": 15.1,
+    "median": 13.66
+  },
+  "overall": {
+    "mAP50": 0.8851,
+    "mAP50_95": 0.6592,
+    "macro_f1": 0.8408,
+    "count_mae_per_image": 0.2891,
+    "total_count_mae": 0.2619,
+    "exact_count_images": 249
+  },
+  "per_class": {
+    "apple": {
+      "gt": 63,
+      "pred": 78,
+      "tp": 60,
+      "fp": 18,
+      "fn": 3,
+      "precision": 0.7692,
+      "recall": 0.9524,
+      "f1": 0.8511,
+      "ap50": 0.9675,
+      "ap50_95": 0.7989
+    },
+    "banana": {
+      "gt": 110,
+      "pred": 160,
+      "tp": 104,
+      "fp": 56,
+      "fn": 6,
+      "precision": 0.65,
+      "recall": 0.9455,
+      "f1": 0.7704,
+      "ap50": 0.8508,
+      "ap50_95": 0.5989
+    },
+    "orange": {
+      "gt": 45,
+      "pred": 51,
+      "tp": 42,
+      "fp": 9,
+      "fn": 3,
+      "precision": 0.8235,
+      "recall": 0.9333,
+      "f1": 0.875,
+      "ap50": 0.8704,
+      "ap50_95": 0.6282
+    },
+    "pear": {
+      "gt": 30,
+      "pred": 30,
+      "tp": 26,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0.8667,
+      "recall": 0.8667,
+      "f1": 0.8667,
+      "ap50": 0.8519,
+      "ap50_95": 0.6107
+    }
+  }
+}
